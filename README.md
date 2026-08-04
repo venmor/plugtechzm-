@@ -17,7 +17,9 @@ Version 4 is a branded modular commerce platform for PlugTechZM. It keeps the cu
 - `prisma/schema.prisma`: PostgreSQL persistence model.
 - `prisma/seed.ts`: Seed path using shared business data.
 - `docker-compose.yml`: PostgreSQL, Redis, API, and web services.
-- `.github/workflows/platform-ci.yml`: Install, Prisma generation, typecheck, and tests.
+- `.github/workflows/platform-ci.yml`: Locked install, Prisma generation, tests, typecheck, production build, dependency audit, and API/web Docker image builds.
+- `.github/workflows/production-deploy.yml`: Production deploy hook workflow that runs after `main` passes CI or through manual dispatch.
+- `.github/dependabot.yml`: Weekly npm and GitHub Actions dependency update PRs.
 
 ## Public Contact
 
@@ -57,10 +59,17 @@ The compose stack publishes Redis on host port `6380` to avoid clashing with ano
 ## Verification
 
 ```bash
+npm ci --include-workspace-root
+npm run prisma:generate
 npm test
 npm run typecheck
 npm run build
+npm audit --audit-level=high
+docker build -f apps/api/Dockerfile -t plugtechzm-api:ci .
+docker build -f apps/web/Dockerfile -t plugtechzm-web:ci .
 ```
+
+Pull requests should use the checklist in `.github/pull_request_template.md`. The CI pipeline must stay green before merging code into `main`.
 
 ## Structure
 
@@ -82,3 +91,5 @@ tests/
 ## Production notes
 
 The API uses shared seed catalog data while PostgreSQL-backed repositories continue to be wired in. Management settings are API-backed and can persist in PostgreSQL when the compose database is available. Production admin access still needs real authentication guards before public deployment.
+
+Production deployment is intentionally hook-based until the hosting target is final. Add a `PRODUCTION_DEPLOY_HOOK` repository secret when a deployment platform is ready; otherwise the deploy workflow records a notice and skips deployment after CI passes.

@@ -1,8 +1,16 @@
 .git
 .github
 node_modules
+**/node_modules
 .next
+**/.next
 dist
+**/dist
+coverage
+**/coverage
 npm-debug.log
 .DS_Store
 *.log
+*.tsbuildinfo
+.env
+.env.*
