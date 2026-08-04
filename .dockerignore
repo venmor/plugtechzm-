@@ -8,6 +8,8 @@ dist
 **/dist
 coverage
 **/coverage
+test-results
+playwright-report
 npm-debug.log
 .DS_Store
 *.log

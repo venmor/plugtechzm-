@@ -8,7 +8,7 @@ import { formatZmw } from "./storefrontData";
 import { saveStorefrontPreferences } from "./storefrontStorage";
 import styles from "./ProductExplorer.module.css";
 
-type CatalogTab = "featured" | "new" | "deals" | "top-rated";
+type CatalogTab = "all" | "featured" | "new" | "deals" | "top-rated";
 
 type ProductExplorerProps = {
   products: Product[];
@@ -21,6 +21,7 @@ type ProductExplorerProps = {
 };
 
 const tabLabels: Array<{ id: CatalogTab; label: string }> = [
+  { id: "all", label: "All products" },
   { id: "featured", label: "Featured" },
   { id: "new", label: "New arrivals" },
   { id: "deals", label: "Deals" },
@@ -86,7 +87,9 @@ export function ProductExplorer({
           .join(" ")
           .toLowerCase();
         const matchesTab =
-          tab === "featured"
+          tab === "all"
+            ? true
+            : tab === "featured"
             ? product.featured
             : tab === "new"
               ? product.arrivalRank <= 6
@@ -126,6 +129,16 @@ export function ProductExplorer({
     });
   }
 
+  function updateQuery(nextQuery: string) {
+    setQuery(nextQuery);
+    if (nextQuery.trim()) setTab("all");
+  }
+
+  function updateCategory(nextCategoryId: string) {
+    setCategoryId(nextCategoryId);
+    if (nextCategoryId !== "all") setTab("all");
+  }
+
   function resetFilters() {
     setQuery("");
     setCategoryId("all");
@@ -145,12 +158,12 @@ export function ProductExplorer({
             <p>Shop catalogue</p>
             <h2 id="catalog-title">Find the right electronics</h2>
           </div>
-          <span>{filteredProducts.length} products found</span>
+          <span>{filteredProducts.length} {filteredProducts.length === 1 ? "product" : "products"} found</span>
         </div>
 
         <div className={styles.searchPanel}>
           <label htmlFor="catalog-search">Search products</label>
-          <input id="catalog-search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="iPhone, 16GB RAM, Wi-Fi 6..." type="search" />
+          <input id="catalog-search" value={query} onChange={(event) => updateQuery(event.target.value)} placeholder="iPhone, 16GB RAM, Wi-Fi 6..." type="search" />
           <button type="button" onClick={resetFilters}>Reset</button>
         </div>
 
@@ -163,11 +176,11 @@ export function ProductExplorer({
         </div>
 
         <div className={styles.categoryChips} aria-label="Catalogue categories">
-          <button aria-pressed={categoryId === "all"} onClick={() => setCategoryId("all")} type="button">
+          <button aria-pressed={categoryId === "all"} onClick={() => updateCategory("all")} type="button">
             All
           </button>
           {categories.map((category) => (
-            <button aria-pressed={categoryId === category.id} key={category.id} onClick={() => setCategoryId(category.id)} type="button">
+            <button aria-pressed={categoryId === category.id} key={category.id} onClick={() => updateCategory(category.id)} type="button">
               {category.label.replace(" PCs", "")}
             </button>
           ))}

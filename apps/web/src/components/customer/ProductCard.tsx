@@ -23,7 +23,9 @@ export function ProductCard({ product, isCompared, onCompare }: ProductCardProps
   return (
     <article className={styles.card}>
       <div className={styles.media}>
-        <Image src={product.image} alt={product.name} fill sizes="(max-width: 768px) 100vw, 33vw" />
+        <Link className={styles.mediaLink} href={`/products/${product.id}`} onClick={() => rememberProductView(product.id)}>
+          <Image src={product.image} alt={product.name} fill sizes="(max-width: 768px) 100vw, 33vw" />
+        </Link>
         <div className={styles.badges}>
           <details className={styles.condition}>
             <summary style={{ background: condition.color }}>{condition.label}</summary>
@@ -35,7 +37,11 @@ export function ProductCard({ product, isCompared, onCompare }: ProductCardProps
       </div>
       <div className={styles.body}>
         <div>
-          <h3>{product.name}</h3>
+          <h3>
+            <Link href={`/products/${product.id}`} onClick={() => rememberProductView(product.id)}>
+              {product.name}
+            </Link>
+          </h3>
           <p className={styles.rating} aria-label={reviewLabel}>
             <span aria-hidden="true">{"★".repeat(Math.round(product.rating))}</span>
             <span>{product.rating.toFixed(1)} ({product.reviews})</span>
@@ -52,8 +58,15 @@ export function ProductCard({ product, isCompared, onCompare }: ProductCardProps
             Details
           </Link>
           <WhatsAppAction message={message} label="WhatsApp" />
-          <button type="button" onClick={() => onCompare(product.id)} aria-pressed={isCompared}>
-            {isCompared ? "Compared" : "Compare"}
+          <button
+            className={styles.compareAction}
+            type="button"
+            onClick={() => onCompare(product.id)}
+            aria-label={`${isCompared ? "Remove from" : "Add to"} compare: ${product.name}`}
+            aria-pressed={isCompared}
+            title={isCompared ? "Remove from compare" : "Add to compare"}
+          >
+            <span aria-hidden="true">{isCompared ? "✓" : "+"}</span>
           </button>
         </div>
       </div>

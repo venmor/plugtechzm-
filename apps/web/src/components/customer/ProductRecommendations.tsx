@@ -50,8 +50,8 @@ export function ProductRecommendations({ products }: ProductRecommendationsProps
     [products, recentIds],
   );
 
-  const recommended = useMemo(() => scoreRecommendations(products, preferences, recentProducts), [preferences, products, recentProducts]);
   const newArrivals = useMemo(() => getNewArrivalProducts(products, 6), [products]);
+  const recommended = useMemo(() => scoreRecommendations(products, preferences, recentProducts, newArrivals), [newArrivals, preferences, products, recentProducts]);
 
   return (
     <section className={styles.section} aria-labelledby="recommendations-title">
@@ -61,16 +61,27 @@ export function ProductRecommendations({ products }: ProductRecommendationsProps
       </div>
       <ProductRail id="new-arrivals" label="New at PlugTechZM" products={newArrivals.map((product) => ({ product, reason: "Sorted by arrival rank", score: 0 }))} />
       <ProductRail label="Recommended for you" products={recommended} />
-      <ProductRail id="recently-viewed" label="Recently viewed" products={recentProducts.map((product) => ({ product, reason: "Saved on this device", score: 0 }))} emptyText="Products you open will appear here." />
+      {recentProducts.length ? (
+        <ProductRail id="recently-viewed" label="Recently viewed" products={recentProducts.map((product) => ({ product, reason: "Saved on this device", score: 0 }))} />
+      ) : null}
     </section>
   );
 }
 
-function scoreRecommendations(products: Product[], preferences: StorefrontPreferences, recentProducts: Product[]): ScoredProduct[] {
+function scoreRecommendations(products: Product[], preferences: StorefrontPreferences, recentProducts: Product[], newArrivals: Product[]): ScoredProduct[] {
   const recentCategories = new Set(recentProducts.map((product) => product.categoryId));
+  const recentProductIds = new Set(recentProducts.map((product) => product.id));
+  const newArrivalIds = new Set(newArrivals.map((product) => product.id));
   const query = preferences.query?.trim().toLowerCase() ?? "";
+  const candidatesWithoutRepeats = products.filter((product) => !newArrivalIds.has(product.id) && !recentProductIds.has(product.id));
+  const candidatesWithoutNewArrivals = products.filter((product) => !newArrivalIds.has(product.id));
+  const candidateProducts = candidatesWithoutRepeats.length >= 4
+    ? candidatesWithoutRepeats
+    : candidatesWithoutNewArrivals.length
+      ? candidatesWithoutNewArrivals
+      : products;
 
-  return products
+  const scored = candidateProducts
     .map((product) => {
       const searchable = [product.name, product.brand, product.model, product.subcategory, ...product.tags, ...Object.values(product.specs)].join(" ").toLowerCase();
       let score = 0;
@@ -122,8 +133,29 @@ function scoreRecommendations(products: Product[], preferences: StorefrontPrefer
         score,
       };
     })
-    .toSorted((a, b) => b.score - a.score || b.product.rating - a.product.rating || a.product.dealRank - b.product.dealRank)
-    .slice(0, 6);
+    .toSorted((a, b) => b.score - a.score || b.product.rating - a.product.rating || a.product.dealRank - b.product.dealRank);
+
+  return diversifyByCategory(scored, 6);
+}
+
+function diversifyByCategory(scoredProducts: ScoredProduct[], limit: number) {
+  const selected: ScoredProduct[] = [];
+  const selectedCategories = new Set<string>();
+
+  for (const item of scoredProducts) {
+    if (selectedCategories.has(item.product.categoryId)) continue;
+    selected.push(item);
+    selectedCategories.add(item.product.categoryId);
+    if (selected.length === limit) return selected;
+  }
+
+  for (const item of scoredProducts) {
+    if (selected.some((selectedItem) => selectedItem.product.id === item.product.id)) continue;
+    selected.push(item);
+    if (selected.length === limit) return selected;
+  }
+
+  return selected;
 }
 
 function ProductRail({

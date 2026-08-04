@@ -15,6 +15,11 @@
   background: var(--surface-strong);
 }
 
+.mediaLink {
+  position: absolute;
+  inset: 0;
+}
+
 .media img {
   object-fit: cover;
 }
@@ -80,6 +85,10 @@
   line-height: 1.25;
 }
 
+.body h3 a:hover {
+  color: var(--primary-strong);
+}
+
 .body p,
 .priceLine span,
 .availability,
@@ -121,7 +130,7 @@
 
 .actions {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr 44px 44px;
   gap: 8px;
   align-items: center;
 }
@@ -148,7 +157,21 @@
 .actions a:nth-child(2) {
   border-color: var(--whatsapp);
   color: var(--whatsapp);
-  padding: 0 10px;
+  padding: 0;
+}
+
+.actions a:nth-child(2) span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.compareAction {
+  padding: 0;
+  font-size: 1.2rem;
 }
 
 .actions button[aria-pressed="true"] {
@@ -158,10 +181,6 @@
 
 @media (max-width: 420px) {
   .actions {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .actions button {
-    grid-column: 1 / -1;
+    grid-template-columns: 1fr 42px 42px;
   }
 }

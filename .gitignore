@@ -11,6 +11,8 @@ apps/web/.next/
 apps/api/dist/
 
 coverage/
+test-results/
+playwright-report/
 .DS_Store
 
 # Scratch repository folder accidentally created while preparing the GitHub remote.

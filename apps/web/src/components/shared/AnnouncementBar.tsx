@@ -39,7 +39,7 @@ export function AnnouncementBar({ messages }: AnnouncementBarProps) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <span aria-live="polite">{messages[index]}</span>
+      <span aria-live="off">{messages[index]}</span>
     </div>
   );
 }
