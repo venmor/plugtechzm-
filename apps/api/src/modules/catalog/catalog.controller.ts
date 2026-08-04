@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Query } from "@nestjs/common";
+import { Body, Controller, Get, Inject, Param, Post, Query } from "@nestjs/common";
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { CatalogService } from "./catalog.service.js";
 import { CreateProductDto } from "./dto/create-product.dto.js";
@@ -6,7 +6,7 @@ import { CreateProductDto } from "./dto/create-product.dto.js";
 @ApiTags("catalog")
 @Controller()
 export class CatalogController {
-  constructor(private readonly catalogService: CatalogService) {}
+  constructor(@Inject(CatalogService) private readonly catalogService: CatalogService) {}
 
   @Get("products")
   listProducts(@Query("q") q?: string, @Query("categoryId") categoryId?: string, @Query("conditionId") conditionId?: string) {
