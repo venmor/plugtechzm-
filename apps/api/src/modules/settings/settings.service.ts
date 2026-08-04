@@ -1,4 +1,4 @@
-import { Injectable, Logger, OnModuleInit } from "@nestjs/common";
+import { Inject, Injectable, Logger, OnModuleInit, Optional } from "@nestjs/common";
 import { buildWhatsAppUrl, defaultManagementSettings, type ManagementSettings } from "@plugtechzm/shared";
 import { PrismaService } from "../../prisma/prisma.service.js";
 import { UpdateManagementSettingsDto } from "./dto/update-management-settings.dto.js";
@@ -15,7 +15,7 @@ export class SettingsService implements OnModuleInit {
   private readonly logger = new Logger(SettingsService.name);
   private fallbackSettings: ManagementSettings = defaultManagementSettings;
 
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(@Optional() @Inject(PrismaService) private readonly prisma?: PrismaService) {}
 
   async onModuleInit() {
     await this.ensureStore();
@@ -99,7 +99,7 @@ export class SettingsService implements OnModuleInit {
   }
 
   private get storeClient() {
-    return this.prisma.rawClient as SettingsStoreClient | null;
+    return (this.prisma?.rawClient as SettingsStoreClient | null | undefined) ?? null;
   }
 
   private cleanInput(input: UpdateManagementSettingsDto) {

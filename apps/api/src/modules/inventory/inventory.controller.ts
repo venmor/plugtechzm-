@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post } from "@nestjs/common";
+import { Body, Controller, Get, Inject, Param, Post } from "@nestjs/common";
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { IsIn, IsInt, IsString, Min } from "class-validator";
 import { InventoryService } from "./inventory.service.js";
@@ -18,7 +18,7 @@ class ReserveStockDto {
 @ApiTags("inventory")
 @Controller("inventory")
 export class InventoryController {
-  constructor(private readonly inventoryService: InventoryService) {}
+  constructor(@Inject(InventoryService) private readonly inventoryService: InventoryService) {}
 
   @Get("branches")
   branchSummary() {

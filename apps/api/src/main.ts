@@ -6,10 +6,18 @@ import { AppModule } from "./app.module.js";
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
-  const allowedOrigins = process.env.CORS_ORIGIN?.split(",") ?? ["http://localhost:3000", "http://127.0.0.1:3000"];
+  const allowedOrigins = process.env.CORS_ORIGIN?.split(",").map((origin) => origin.trim()).filter(Boolean) ?? [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+  ];
 
   app.setGlobalPrefix("api/v1");
-  app.enableCors({ origin: allowedOrigins, credentials: true });
+  app.enableCors({
+    origin(origin: string | undefined, callback: (error: Error | null, allow?: boolean) => void) {
+      callback(null, isAllowedOrigin(origin, allowedOrigins));
+    },
+    credentials: true,
+  });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -32,3 +40,19 @@ async function bootstrap() {
 }
 
 void bootstrap();
+
+function isAllowedOrigin(origin: string | undefined, allowedOrigins: string[]) {
+  if (!origin) return true;
+
+  return allowedOrigins.some((allowedOrigin) => {
+    if (allowedOrigin === "*" || allowedOrigin === origin) return true;
+    if (!allowedOrigin.includes("*")) return false;
+
+    const [protocol, hostnamePattern] = allowedOrigin.split("://");
+    const [originProtocol, originHostname] = origin.split("://");
+    if (!protocol || !hostnamePattern || protocol !== originProtocol) return false;
+
+    const suffix = hostnamePattern.replace(/^\*\./, ".");
+    return hostnamePattern.startsWith("*.") && originHostname.endsWith(suffix);
+  });
+}

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from "@nestjs/common";
+import { Body, Controller, Get, Inject, Post } from "@nestjs/common";
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { IsString } from "class-validator";
 import { AuditService } from "./audit.service.js";
@@ -18,7 +18,7 @@ class RecordAuditEventDto {
 @ApiBearerAuth()
 @Controller("audit")
 export class AuditController {
-  constructor(private readonly auditService: AuditService) {}
+  constructor(@Inject(AuditService) private readonly auditService: AuditService) {}
 
   @Get()
   listEvents() {

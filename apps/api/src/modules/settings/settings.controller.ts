@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Put, Query, Redirect } from "@nestjs/common";
+import { Body, Controller, Get, Inject, Put, Query, Redirect } from "@nestjs/common";
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { SettingsService } from "./settings.service.js";
 import { UpdateManagementSettingsDto } from "./dto/update-management-settings.dto.js";
@@ -6,7 +6,7 @@ import { UpdateManagementSettingsDto } from "./dto/update-management-settings.dt
 @ApiTags("settings")
 @Controller()
 export class SettingsController {
-  constructor(private readonly settingsService: SettingsService) {}
+  constructor(@Inject(SettingsService) private readonly settingsService: SettingsService) {}
 
   @Get("settings/public")
   publicSettings() {

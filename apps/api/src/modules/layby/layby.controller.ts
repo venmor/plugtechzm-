@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Query } from "@nestjs/common";
+import { Body, Controller, Get, Inject, Param, Post, Query } from "@nestjs/common";
 import { ApiBearerAuth, ApiTags } from "@nestjs/swagger";
 import { IsInt, IsString, Max, Min } from "class-validator";
 import { LaybyService } from "./layby.service.js";
@@ -21,7 +21,7 @@ class CreateLaybyDto {
 @ApiTags("layby")
 @Controller("layby")
 export class LaybyController {
-  constructor(private readonly laybyService: LaybyService) {}
+  constructor(@Inject(LaybyService) private readonly laybyService: LaybyService) {}
 
   @Get("estimate/:productId")
   estimate(@Param("productId") productId: string, @Query("depositPercent") depositPercent = "35", @Query("months") months = "3") {
