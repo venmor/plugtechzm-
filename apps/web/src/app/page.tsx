@@ -16,9 +16,9 @@ type StorefrontPageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
 
-type CatalogTab = "featured" | "new" | "deals" | "top-rated";
+type CatalogTab = "all" | "featured" | "new" | "deals" | "top-rated";
 
-const catalogTabs = new Set<CatalogTab>(["featured", "new", "deals", "top-rated"]);
+const catalogTabs = new Set<CatalogTab>(["all", "featured", "new", "deals", "top-rated"]);
 
 function getParam(value: string | string[] | undefined) {
   return Array.isArray(value) ? value[0] : value;
@@ -30,7 +30,11 @@ export default async function StorefrontPage({ searchParams }: StorefrontPagePro
   const categoryParam = getParam(params.category);
   const tabParam = getParam(params.tab);
   const initialCategoryId = categoryParam && categories.some((category) => category.id === categoryParam) ? categoryParam : "all";
-  const initialTab = tabParam && catalogTabs.has(tabParam as CatalogTab) ? (tabParam as CatalogTab) : "featured";
+  const initialTab = tabParam && catalogTabs.has(tabParam as CatalogTab)
+    ? (tabParam as CatalogTab)
+    : query || initialCategoryId !== "all"
+      ? "all"
+      : "featured";
   const initialLaybyOnly = getParam(params.layby) === "1" || getParam(params.layby) === "true";
   const reviews = getCustomerReviews();
 

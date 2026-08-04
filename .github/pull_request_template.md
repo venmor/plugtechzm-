@@ -5,6 +5,7 @@
 - [ ] `npm test`
 - [ ] `npm run typecheck`
 - [ ] `npm run build`
+- [ ] `npm run test:e2e`
 - [ ] Docker image build considered when runtime code changes
 
 ## Checklist

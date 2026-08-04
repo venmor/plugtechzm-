@@ -17,7 +17,7 @@ Version 4 is a branded modular commerce platform for PlugTechZM. It keeps the cu
 - `prisma/schema.prisma`: PostgreSQL persistence model.
 - `prisma/seed.ts`: Seed path using shared business data.
 - `docker-compose.yml`: PostgreSQL, Redis, API, and web services.
-- `.github/workflows/platform-ci.yml`: Locked install, Prisma generation, tests, typecheck, production build, dependency audit, and API/web Docker image builds.
+- `.github/workflows/platform-ci.yml`: Locked install, Prisma generation, unit tests, typecheck, production build, Playwright browser tests, dependency audit, and API/web Docker image builds.
 - `.github/workflows/production-deploy.yml`: Production deploy hook workflow that runs after `main` passes CI or through manual dispatch.
 - `.github/dependabot.yml`: Weekly npm and GitHub Actions dependency update PRs.
 
@@ -64,6 +64,8 @@ npm run prisma:generate
 npm test
 npm run typecheck
 npm run build
+npx playwright install chromium
+npm run test:e2e
 npm audit --audit-level=high
 docker build -f apps/api/Dockerfile -t plugtechzm-api:ci .
 docker build -f apps/web/Dockerfile -t plugtechzm-web:ci .

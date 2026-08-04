@@ -1,18 +1,19 @@
 .header {
-  position: sticky;
-  top: 0;
   z-index: 30;
   border-bottom: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: blur(18px);
+  background: var(--bg);
 }
 
 .navShell {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: grid;
   gap: 10px;
-  width: var(--container);
-  margin: 0 auto;
-  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  padding: 10px max(12px, calc((100vw - 1180px) / 2));
+  backdrop-filter: blur(18px);
 }
 
 .nav {
@@ -30,7 +31,9 @@
   justify-content: flex-end;
 }
 
-.links a {
+.links a,
+.menuLinks a,
+.menu summary {
   min-height: 38px;
   display: inline-flex;
   align-items: center;
@@ -40,6 +43,41 @@
   padding: 0 12px;
   color: var(--muted);
   font-weight: 800;
+}
+
+.menu {
+  display: none;
+  justify-self: end;
+  position: relative;
+}
+
+.menu summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menuLinks {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 35;
+  display: grid;
+  gap: 8px;
+  width: min(230px, calc(100vw - 24px));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 10px;
+  box-shadow: var(--shadow);
+}
+
+.menuLinks a {
+  justify-content: flex-start;
+  width: 100%;
 }
 
 .search {
@@ -80,8 +118,10 @@
 .categoryNav {
   display: flex;
   gap: 8px;
+  width: var(--container);
+  margin: 0 auto;
+  padding: 10px 0;
   overflow-x: auto;
-  padding-bottom: 2px;
   scrollbar-width: thin;
 }
 
@@ -107,24 +147,25 @@
 
 @media (max-width: 720px) {
   .nav {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 10px;
   }
 
   .links {
-    justify-content: flex-start;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    padding-bottom: 2px;
+    display: none;
   }
 
-  .links a {
-    flex: 0 0 auto;
+  .menu {
+    display: block;
   }
 }
 
 @media (max-width: 460px) {
   .search {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .search button {
+    padding: 0 12px;
   }
 }
