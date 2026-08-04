@@ -8,6 +8,7 @@ import { InventoryModule } from "./modules/inventory/inventory.module.js";
 import { LaybyModule } from "./modules/layby/layby.module.js";
 import { NotificationsModule } from "./modules/notifications/notifications.module.js";
 import { OrdersModule } from "./modules/orders/orders.module.js";
+import { ReviewsModule } from "./modules/reviews/reviews.module.js";
 import { SettingsModule } from "./modules/settings/settings.module.js";
 import { PrismaModule } from "./prisma/prisma.module.js";
 
@@ -24,6 +25,7 @@ import { PrismaModule } from "./prisma/prisma.module.js";
     NotificationsModule,
     AuditModule,
     SettingsModule,
+    ReviewsModule,
   ],
 })
 export class AppModule {}

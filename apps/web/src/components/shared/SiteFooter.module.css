@@ -20,7 +20,8 @@
   margin-top: 8px;
 }
 
-.footer a[href^="https://wa.me"] {
+.footer a[href^="https://wa.me"],
+.footer a[href*="/contact/whatsapp"] {
   min-height: 38px;
   border: 1px solid var(--whatsapp);
   border-radius: var(--radius);

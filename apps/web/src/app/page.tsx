@@ -1,12 +1,39 @@
-import { branches, categories, conditions, faqs, products, testimonials } from "@plugtechzm/shared";
-import { CustomerGuide } from "@/components/customer/CustomerGuide";
+import { branches, categories, conditions, faqs, getCustomerReviews, products } from "@plugtechzm/shared";
+import { CategoryShortcuts } from "@/components/customer/CategoryShortcuts";
+import { CommonQuestions } from "@/components/customer/CommonQuestions";
 import { Hero } from "@/components/customer/Hero";
+import { NewArrivalsPrompt } from "@/components/customer/NewArrivalsPrompt";
 import { ProductExplorer } from "@/components/customer/ProductExplorer";
+import { ProductRecommendations } from "@/components/customer/ProductRecommendations";
+import { ProductSpotlights } from "@/components/customer/ProductSpotlights";
+import { ReviewCarousel } from "@/components/customer/ReviewCarousel";
+import { StorefrontAssurances } from "@/components/customer/StorefrontAssurances";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import styles from "./page.module.css";
 
-export default function StorefrontPage() {
+type StorefrontPageProps = {
+  searchParams?: Promise<Record<string, string | string[] | undefined>>;
+};
+
+type CatalogTab = "featured" | "new" | "deals" | "top-rated";
+
+const catalogTabs = new Set<CatalogTab>(["featured", "new", "deals", "top-rated"]);
+
+function getParam(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function StorefrontPage({ searchParams }: StorefrontPageProps) {
+  const params = (await searchParams) ?? {};
+  const query = getParam(params.q) ?? "";
+  const categoryParam = getParam(params.category);
+  const tabParam = getParam(params.tab);
+  const initialCategoryId = categoryParam && categories.some((category) => category.id === categoryParam) ? categoryParam : "all";
+  const initialTab = tabParam && catalogTabs.has(tabParam as CatalogTab) ? (tabParam as CatalogTab) : "featured";
+  const initialLaybyOnly = getParam(params.layby) === "1" || getParam(params.layby) === "true";
+  const reviews = getCustomerReviews();
+
   return (
     <>
       <a className="skip-link" href="#catalog">
@@ -14,95 +41,22 @@ export default function StorefrontPage() {
       </a>
       <SiteHeader />
       <main>
-        <Hero />
-        <section className={styles.trustBand} aria-label="Why customers trust PlugTechZM">
-          <article>
-            <strong>Transparent condition labels</strong>
-            <span>Every visible grade includes warranty, return, and inspection notes.</span>
-          </article>
-          <article>
-            <strong>Branch-ready inventory</strong>
-            <span>Availability is shown by Lusaka, Kitwe, Ndola, and warehouse stock.</span>
-          </article>
-          <article>
-            <strong>Layby clarity</strong>
-            <span>Deposit, monthly split, and due dates are clear before inquiry.</span>
-          </article>
-          <article>
-            <strong>Safer buying</strong>
-            <span>Serial tracking, invoices, supplier records, and audit trails are built into the roadmap.</span>
-          </article>
-        </section>
-
-        <CustomerGuide conditions={conditions} />
-
-        <ProductExplorer products={products} categories={categories} conditions={conditions} branches={branches} />
-
-        <section className={styles.marketSections} aria-label="Marketplace highlights">
-          <div>
-            <div className={styles.sectionHeading}>
-              <p>Deals</p>
-              <h2>Best offers</h2>
-            </div>
-            <div className={styles.miniList}>
-              {products
-                .toSorted((a, b) => a.dealRank - b.dealRank)
-                .slice(0, 4)
-                .map((product) => (
-                  <a href={`/products/${product.id}`} key={product.id}>
-                    <strong>{product.name}</strong>
-                    <span>ZMW {product.price.toLocaleString("en-ZM")} | {product.brand}</span>
-                  </a>
-                ))}
-            </div>
-          </div>
-          <div>
-            <div className={styles.sectionHeading}>
-              <p>Latest</p>
-              <h2>New arrivals</h2>
-            </div>
-            <div className={styles.miniList}>
-              {products
-                .toSorted((a, b) => a.arrivalRank - b.arrivalRank)
-                .slice(0, 4)
-                .map((product) => (
-                  <a href={`/products/${product.id}`} key={product.id}>
-                    <strong>{product.name}</strong>
-                    <span>{product.availability} | {product.warranty}</span>
-                  </a>
-                ))}
-            </div>
-          </div>
-          <div>
-            <div className={styles.sectionHeading}>
-              <p>Customer proof</p>
-              <h2>Buying with confidence</h2>
-            </div>
-            <div className={styles.reviewList}>
-              {testimonials.map((review) => (
-                <blockquote key={review.name}>
-                  <p>"{review.quote}"</p>
-                  <footer>{review.name}, {review.city}</footer>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className={styles.support} aria-labelledby="support-title">
-          <div className={styles.sectionHeading}>
-            <p>Warranty and delivery</p>
-            <h2 id="support-title">Common questions</h2>
-          </div>
-          <div className={styles.faqList}>
-            {faqs.map((faq) => (
-              <details key={faq.question}>
-                <summary>{faq.question}</summary>
-                <p>{faq.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Hero products={products} />
+        <CategoryShortcuts categories={categories} products={products} />
+        <ProductRecommendations products={products} />
+        <ProductExplorer
+          products={products}
+          categories={categories}
+          conditions={conditions}
+          initialQuery={query}
+          initialCategoryId={initialCategoryId}
+          initialTab={initialTab}
+          initialLaybyOnly={initialLaybyOnly}
+        />
+        <ProductSpotlights products={products} />
+        <ReviewCarousel reviews={reviews} />
+        <StorefrontAssurances />
+        <CommonQuestions faqs={faqs} conditions={conditions} />
 
         <section className={styles.branches} aria-labelledby="branches-title">
           <div className={styles.sectionHeading}>
@@ -118,9 +72,10 @@ export default function StorefrontPage() {
                   <p>{branch.coverage}</p>
                   <span>{branch.hours}</span>
                 </article>
-              ))}
+            ))}
           </div>
         </section>
+        <NewArrivalsPrompt />
       </main>
       <SiteFooter />
     </>

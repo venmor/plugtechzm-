@@ -1,55 +1,56 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import type { Branch, Product } from "@plugtechzm/shared";
+import type { Product } from "@plugtechzm/shared";
 import { getCondition } from "@plugtechzm/shared";
 import { WhatsAppAction } from "./WhatsAppAction";
+import { formatZmw, getAvailabilityMessage, isNewArrival } from "./storefrontData";
+import { rememberProductView } from "./storefrontStorage";
 import styles from "./ProductCard.module.css";
 
 type ProductCardProps = {
   product: Product;
-  branches: Branch[];
   isCompared: boolean;
   onCompare: (productId: string) => void;
 };
 
-export function ProductCard({ product, branches, isCompared, onCompare }: ProductCardProps) {
+export function ProductCard({ product, isCompared, onCompare }: ProductCardProps) {
   const condition = getCondition(product.conditionId);
-  const message = `Hello PlugTechZM, I am interested in ${product.name} (${product.sku}) at ZMW ${product.price.toLocaleString("en-ZM")}.`;
+  const message = `Hello PlugTechZM, I am interested in ${product.name} (${product.sku}) at ${formatZmw(product.price)}.`;
+  const reviewLabel = `${product.rating.toFixed(1)} rating (${product.reviews} ${product.reviews === 1 ? "review" : "reviews"})`;
 
   return (
     <article className={styles.card}>
       <div className={styles.media}>
         <Image src={product.image} alt={product.name} fill sizes="(max-width: 768px) 100vw, 33vw" />
         <div className={styles.badges}>
-          <span style={{ background: condition.color }}>{condition.label}</span>
+          <details className={styles.condition}>
+            <summary style={{ background: condition.color }}>{condition.label}</summary>
+            <p>{condition.customerMessage}</p>
+          </details>
+          {isNewArrival(product) ? <span>New</span> : null}
           {product.layby.available ? <span>Layby</span> : null}
         </div>
       </div>
       <div className={styles.body}>
         <div>
           <h3>{product.name}</h3>
-          <p>{product.brand} | Rating {product.rating} ({product.reviews})</p>
+          <p className={styles.rating} aria-label={reviewLabel}>
+            <span aria-hidden="true">{"★".repeat(Math.round(product.rating))}</span>
+            <span>{product.rating.toFixed(1)} ({product.reviews})</span>
+          </p>
         </div>
         <div className={styles.priceLine}>
-          <strong>ZMW {product.price.toLocaleString("en-ZM")}</strong>
-          {product.oldPrice ? <span>ZMW {product.oldPrice.toLocaleString("en-ZM")}</span> : null}
+          <strong>{formatZmw(product.price)}</strong>
+          {product.oldPrice ? <span>{formatZmw(product.oldPrice)}</span> : null}
         </div>
-        <div className={styles.specs}>
-          {Object.entries(product.specs)
-            .slice(0, 3)
-            .map(([key, value]) => (
-              <span key={key}>{key}: {value}</span>
-            ))}
-        </div>
-        <div className={styles.stock}>
-          {branches
-            .filter((branch) => branch.id !== "warehouse")
-            .map((branch) => (
-              <span key={branch.id}>{branch.city}: {product.stock[branch.id] ?? 0}</span>
-            ))}
-        </div>
+        <p className={styles.availability}>{getAvailabilityMessage(product)}</p>
+        <p className={styles.supporting}>{product.brand} | {product.warranty}</p>
         <div className={styles.actions}>
-          <Link href={`/products/${product.id}`}>Details</Link>
+          <Link className={styles.primaryAction} href={`/products/${product.id}`} onClick={() => rememberProductView(product.id)}>
+            Details
+          </Link>
           <WhatsAppAction message={message} label="WhatsApp" />
           <button type="button" onClick={() => onCompare(product.id)} aria-pressed={isCompared}>
             {isCompared ? "Compared" : "Compare"}

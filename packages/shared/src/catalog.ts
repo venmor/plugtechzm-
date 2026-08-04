@@ -459,19 +459,39 @@ export const dashboardMetrics: DashboardMetric[] = [
 
 export const faqs: Faq[] = [
   {
-    question: "How does PlugTechZM verify used devices?",
+    question: "What does UK Used Grade A mean?",
+    answer:
+      "UK Used Grade A means the device is pre-owned, visually clean, and checked for core functions. Any known battery, cosmetic, or accessory notes should be shown before you buy.",
+  },
+  {
+    question: "How does layby work?",
+    answer:
+      "Layby lets you reserve selected products with a deposit and pay the balance over the listed term. The product page shows the deposit percentage and estimated monthly split before you send an inquiry.",
+  },
+  {
+    question: "How are devices inspected?",
     answer:
       "Used phones, laptops, cameras, and accessories are checked for serial validity, core functions, battery or storage health where applicable, cosmetic grade, included accessories, and warranty eligibility.",
   },
   {
-    question: "Can I buy on layby?",
+    question: "What warranty will I receive?",
     answer:
-      "Selected products support layby. Product pages show deposit percentage, payment term, estimated monthly payment, and stock reservation status before you inquire.",
+      "Warranty depends on the product condition and supplier. Each product shows its warranty period, and each condition label explains the return or exchange window attached to that grade.",
   },
   {
-    question: "Do products include warranty?",
+    question: "How do I check branch stock?",
     answer:
-      "Warranty depends on condition and supplier. Each product displays the warranty period and each condition label includes its warranty and return policy.",
+      "Catalogue cards show a simple availability message. Product pages show branch quantities for Lusaka, Kitwe, Ndola, and warehouse stock so you can ask for pickup, delivery, or transfer.",
+  },
+  {
+    question: "What does refurbished mean?",
+    answer:
+      "Certified refurbished products have been inspected, cleaned, tested, and restored by approved technicians. They may not be sealed-new, but they should include clear warranty and condition notes.",
+  },
+  {
+    question: "How do returns work?",
+    answer:
+      "Return terms depend on the condition grade and warranty. Brand-new sealed stock, UK-used devices, refurbished units, ex-display items, and recovery stock can each have different return windows.",
   },
 ];
 
