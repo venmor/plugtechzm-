@@ -1,0 +1,17 @@
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+*.log
+.env
+.env.local
+.env.*.local
+
+apps/web/.next/
+apps/api/dist/
+
+coverage/
+.DS_Store
+
+# Scratch repository folder accidentally created while preparing the GitHub remote.
+plugtechzm-/

@@ -1,0 +1,112 @@
+openapi: 3.1.0
+info:
+  title: PlugTechZM API
+  version: 1.0.0
+  description: Future versioned API for the PlugTechZM modular monolith.
+servers:
+  - url: https://plugtechzm.app/api/v1
+paths:
+  /products:
+    get:
+      summary: List products
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+        - name: categoryId
+          in: query
+          schema:
+            type: string
+        - name: conditionId
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Product list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/Product"
+    post:
+      summary: Create product
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Created product
+  /products/{id}:
+    get:
+      summary: Get product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Product detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+  /orders:
+    post:
+      summary: Create customer order or WhatsApp order draft
+      responses:
+        "201":
+          description: Created order
+  /layby:
+    post:
+      summary: Create layby agreement
+      security:
+        - bearerAuth: []
+      responses:
+        "201":
+          description: Created layby account
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Product:
+      type: object
+      required: [id, name, brand, categoryId, conditionId, price, sku]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        brand:
+          type: string
+        categoryId:
+          type: string
+        conditionId:
+          type: string
+        price:
+          type: number
+        currency:
+          type: string
+          default: ZMW
+        sku:
+          type: string
+        availability:
+          type: string
+        layby:
+          type: object
+          properties:
+            available:
+              type: boolean
+            depositRate:
+              type: number
+            months:
+              type: integer

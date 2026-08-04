@@ -1,0 +1,128 @@
+.card {
+  display: grid;
+  grid-template-rows: 210px 1fr;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 4px 20px rgba(20, 42, 31, 0.06);
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface-strong);
+}
+
+.media img {
+  object-fit: cover;
+}
+
+.badges {
+  position: absolute;
+  inset: 10px 10px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badges span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  border-radius: 999px;
+  padding: 0 9px;
+  background: rgba(23, 32, 27, 0.78);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+.body {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+}
+
+.body h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.body p,
+.priceLine span,
+.stock span {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.body p {
+  margin: 4px 0 0;
+}
+
+.priceLine {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.priceLine strong {
+  font-size: 1.26rem;
+}
+
+.priceLine span {
+  text-decoration: line-through;
+}
+
+.specs,
+.stock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.specs span {
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.stock span {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--surface-strong);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+
+.actions a,
+.actions button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 900;
+}
+
+.actions a:nth-child(2) {
+  border-color: var(--whatsapp);
+  background: var(--whatsapp);
+  color: #ffffff;
+}
+
+.actions button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+}

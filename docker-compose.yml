@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: plugtechzm
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: plugtechzm
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6380:6379"
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://plugtechzm:change-me@postgres:5432/plugtechzm
+      REDIS_URL: redis://redis:6379/0
+      JWT_ACCESS_SECRET: change-this-access-secret
+      CORS_ORIGIN: http://localhost:3100,http://127.0.0.1:3100
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+      - redis
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:4000/api/v1
+    ports:
+      - "3100:3000"
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:

@@ -1,0 +1,160 @@
+.wrapper {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 28px;
+  align-items: flex-start;
+  width: var(--container);
+  margin: 0 auto;
+  padding: 44px 0;
+}
+
+.filters {
+  position: sticky;
+  top: 112px;
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.filterHeader,
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.filterHeader button {
+  border: 0;
+  background: transparent;
+  color: var(--primary-strong);
+  font-weight: 900;
+}
+
+.filters label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.filters input:not([type="checkbox"]),
+.filters select {
+  min-height: 42px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 12px;
+}
+
+.checkRow {
+  display: flex !important;
+  align-items: center;
+  flex-direction: row;
+}
+
+.checkRow input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.catalog {
+  display: grid;
+  gap: 16px;
+}
+
+.heading p {
+  margin: 0 0 8px;
+  color: var(--primary-strong);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 3vw, 2.25rem);
+}
+
+.heading span {
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.empty,
+.comparePanel {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.empty span,
+.comparePanel span {
+  display: block;
+  color: var(--muted);
+}
+
+.comparePanel {
+  overflow-x: auto;
+}
+
+.comparePanel table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.comparePanel th,
+.comparePanel td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+@media (max-width: 980px) {
+  .wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    position: static;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filterHeader {
+    grid-column: 1 / -1;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .filters,
+  .grid,
+  .heading {
+    grid-template-columns: 1fr;
+  }
+
+  .heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

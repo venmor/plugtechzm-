@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">PlugTechZM icon</title>
+  <desc id="desc">A square PlugTechZM brand mark with PT letters.</desc>
+  <rect width="512" height="512" rx="64" fill="#146b4f" />
+  <path d="M112 128h128c68 0 112 39 112 99 0 61-44 100-112 100h-55v57h-73V128Zm73 61v78h51c26 0 42-15 42-40 0-24-16-38-42-38h-51Z" fill="#fff" />
+  <path d="M298 128h102v62h-102v-62Zm24 91h72v165h-72V219Z" fill="#e4bd43" />
+</svg>

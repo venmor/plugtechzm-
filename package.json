@@ -1,0 +1,43 @@
+{
+  "name": "plugtechzm-platform",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Version 4 branded commerce platform for PlugTechZM.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @plugtechzm/web",
+    "dev:web": "npm run dev --workspace @plugtechzm/web",
+    "dev:api": "npm run start:dev --workspace @plugtechzm/api",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "node --test tests/*.test.mjs",
+    "prisma:generate": "prisma generate --schema prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema prisma/schema.prisma"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "js-yaml": "5.2.3",
+    "postcss": "8.5.25",
+    "prisma": "^6.13.0",
+    "sharp": "0.35.3"
+  },
+  "overrides": {
+    "js-yaml": "5.2.3",
+    "postcss": "8.5.25",
+    "sharp": "0.35.3"
+  },
+  "allowScripts": {
+    "prisma@6.19.3": true,
+    "@prisma/client@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "sharp@0.35.3": true,
+    "esbuild@0.28.1": true,
+    "@scarf/scarf": false
+  }
+}

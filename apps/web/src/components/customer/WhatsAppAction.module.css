@@ -1,0 +1,10 @@
+.action {
+  gap: 8px;
+}
+
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: 0 0 auto;
+  fill: currentColor;
+}

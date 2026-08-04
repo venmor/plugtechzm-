@@ -1,0 +1,25 @@
+{
+  "name": "PlugTechZM",
+  "short_name": "PlugTechZM",
+  "description": "Trusted electronics marketplace for Zambia.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050706",
+  "theme_color": "#59b80f",
+  "categories": ["shopping"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/plugtech2nd.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
