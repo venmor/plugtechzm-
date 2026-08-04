@@ -26,7 +26,12 @@ test("version 4 separates customer storefront from business admin", async () => 
   const adminPage = await readFile(new URL("apps/web/src/app/admin/page.tsx", root), "utf8");
 
   assert.match(customerPage, /ProductExplorer/);
-  assert.match(customerExplorer, /Customer storefront/);
+  assert.match(customerExplorer, /Shop catalogue/);
+  assert.match(customerPage, /CategoryShortcuts/);
+  assert.match(customerPage, /ProductRecommendations/);
+  assert.match(customerPage, /ReviewCarousel/);
+  assert.match(customerPage, /CommonQuestions/);
+  assert.doesNotMatch(customerPage, /CustomerGuide/);
   assert.doesNotMatch(customerPage, /Operations dashboard/);
   assert.doesNotMatch(customerHeader, /\/admin|Business Admin/);
   assert.doesNotMatch(customerFooter, /\/admin|Admin dashboard|Business/);
@@ -69,7 +74,7 @@ test("nestjs api modules, settings management, and prisma models exist", async (
   const appModule = await readFile(new URL("apps/api/src/app.module.ts", root), "utf8");
   const prismaSchema = await readFile(new URL("prisma/schema.prisma", root), "utf8");
 
-  for (const moduleName of ["AuthModule", "CatalogModule", "InventoryModule", "OrdersModule", "LaybyModule", "NotificationsModule", "AuditModule", "SettingsModule"]) {
+  for (const moduleName of ["AuthModule", "CatalogModule", "InventoryModule", "OrdersModule", "LaybyModule", "NotificationsModule", "AuditModule", "SettingsModule", "ReviewsModule"]) {
     assert.match(appModule, new RegExp(moduleName));
   }
 
@@ -89,6 +94,29 @@ test("version 4 branding assets and customer education exist", async () => {
   assert.match(guide, /IMEI or serial check/);
   assert.match(whatsappAction, /contact\/whatsapp/);
   assert.match(settingsPanel, /Save settings/);
+});
+
+test("customer storefront prioritizes commerce discovery", async () => {
+  const header = await readFile(new URL("apps/web/src/components/shared/SiteHeader.tsx", root), "utf8");
+  const hero = await readFile(new URL("apps/web/src/components/customer/Hero.tsx", root), "utf8");
+  const explorer = await readFile(new URL("apps/web/src/components/customer/ProductExplorer.tsx", root), "utf8");
+  const card = await readFile(new URL("apps/web/src/components/customer/ProductCard.tsx", root), "utf8");
+  const recommendations = await readFile(new URL("apps/web/src/components/customer/ProductRecommendations.tsx", root), "utf8");
+  const prompt = await readFile(new URL("apps/web/src/components/customer/NewArrivalsPrompt.tsx", root), "utf8");
+  const reviews = await readFile(new URL("packages/shared/src/reviews.ts", root), "utf8");
+
+  assert.match(header, /role="search"/);
+  assert.match(header, /Deals/);
+  assert.match(header, /New arrivals/);
+  assert.match(hero, /getHeroProducts/);
+  assert.match(explorer, /Show more products/);
+  assert.match(explorer, /Max budget/);
+  assert.match(card, /getAvailabilityMessage/);
+  assert.match(recommendations, /readRecentlyViewed/);
+  assert.match(recommendations, /Recommended for you/);
+  assert.match(prompt, /PROMPT_DELAY_MS = 12000/);
+  assert.match(reviews, /source: "seed-demo"/);
+  assert.doesNotMatch(card, /branch\\.city/);
 });
 
 async function findCssModules(directoryUrl) {

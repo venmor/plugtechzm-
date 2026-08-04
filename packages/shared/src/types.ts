@@ -103,3 +103,24 @@ export type Testimonial = {
   quote: string;
   rating: number;
 };
+
+export type ReviewSource = "seed-demo" | "customer-submitted" | "imported";
+
+export type CustomerReview = {
+  id: string;
+  displayName: string;
+  city: string;
+  productId: string;
+  rating: number;
+  quote: string;
+  reviewedAt: string;
+  verifiedPurchase: boolean;
+  helpfulCount: number;
+  source: ReviewSource;
+};
+
+export type CustomerReviewWithProduct = CustomerReview & {
+  productName: string;
+  productImage: string;
+  productCategoryId: string;
+};

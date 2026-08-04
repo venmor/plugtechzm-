@@ -59,8 +59,31 @@
 }
 
 .body p,
-.infoGrid span {
+.infoGrid span,
+.conditionDetails p,
+.conditionDetails span {
   color: var(--muted);
+}
+
+.conditionDetails {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+  padding: 12px;
+}
+
+.conditionDetails summary {
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.conditionDetails p {
+  margin: 8px 0 4px;
+}
+
+.conditionDetails span {
+  display: block;
+  font-size: 0.88rem;
 }
 
 .price {

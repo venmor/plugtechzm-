@@ -7,26 +7,19 @@
   backdrop-filter: blur(18px);
 }
 
-.trustStrip {
-  display: flex;
-  gap: 18px;
-  justify-content: center;
-  overflow-x: auto;
-  padding: 8px 16px;
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 0.82rem;
-  white-space: nowrap;
+.navShell {
+  display: grid;
+  gap: 10px;
+  width: var(--container);
+  margin: 0 auto;
+  padding: 12px 0;
 }
 
 .nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  width: var(--container);
-  margin: 0 auto;
-  padding: 14px 0;
+  gap: 20px;
 }
 
 .links {
@@ -49,6 +42,63 @@
   font-weight: 800;
 }
 
+.search {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.search label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.search input {
+  min-height: 44px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0 14px;
+}
+
+.search button {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: #ffffff;
+  padding: 0 16px;
+  font-weight: 900;
+}
+
+.categoryNav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.categoryNav a {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-strong);
+  color: var(--muted);
+  padding: 0 12px;
+  font-size: 0.84rem;
+  font-weight: 850;
+}
+
 .whatsappButton {
   border-color: var(--whatsapp) !important;
   background: var(--whatsapp) !important;
@@ -57,11 +107,24 @@
 
 @media (max-width: 720px) {
   .nav {
-    align-items: flex-start;
-    flex-direction: column;
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .links {
     justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+
+  .links a {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 460px) {
+  .search {
+    grid-template-columns: 1fr;
   }
 }

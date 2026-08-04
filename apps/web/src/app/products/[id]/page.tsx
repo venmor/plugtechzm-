@@ -6,6 +6,7 @@ import { WhatsAppAction } from "@/components/customer/WhatsAppAction";
 import { SiteFooter } from "@/components/shared/SiteFooter";
 import { SiteHeader } from "@/components/shared/SiteHeader";
 import { LaybyEstimator } from "@/components/customer/LaybyEstimator";
+import { ProductViewedTracker } from "@/components/customer/ProductViewedTracker";
 import styles from "./product.module.css";
 
 type ProductPageProps = {
@@ -37,6 +38,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   return (
     <>
       <SiteHeader />
+      <ProductViewedTracker productId={product.id} />
       <main className={styles.page}>
         <Link className={styles.backLink} href="/">Back to store</Link>
         <section className={styles.detail}>
@@ -47,6 +49,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <span className={styles.condition} style={{ background: condition.color }}>{condition.label}</span>
             <h1>{product.name}</h1>
             <p>{condition.customerMessage}</p>
+            <details className={styles.conditionDetails}>
+              <summary>Learn about this condition</summary>
+              <p>{condition.inspectionNotes}</p>
+              <span>{condition.warranty} warranty. {condition.returnPolicy}.</span>
+            </details>
             <div className={styles.price}>ZMW {product.price.toLocaleString("en-ZM")}</div>
             <div className={styles.actions}>
               <WhatsAppAction message={message} label="WhatsApp inquiry" />
