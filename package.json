@@ -23,16 +23,16 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
-    "js-yaml": "5.2.3",
-    "postcss": "8.5.25",
-    "prisma": "^6.13.0",
-    "sharp": "0.35.3"
+    "@playwright/test": "^1.63.0",
+    "js-yaml": "5.4.1",
+    "postcss": "8.5.28",
+    "prisma": "^7.10.0",
+    "sharp": "0.35.4"
   },
   "overrides": {
-    "js-yaml": "5.2.3",
-    "postcss": "8.5.25",
-    "sharp": "0.35.3"
+    "js-yaml": "5.4.1",
+    "postcss": "8.5.28",
+    "sharp": "0.35.4"
   },
   "allowScripts": {
     "prisma@6.19.3": true,
